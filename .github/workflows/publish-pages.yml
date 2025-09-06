@@ -1,0 +1,56 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Publish on GitHub Pages
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Prepare web content
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create test file
+        run: |
+          cat >/html/index.html <<EOF
+          <html><body>
+          <p>Hello World!</p>
+          </body></html>
+          EOF
+      - name: Upload static files as artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: html/
+
+  deploy:
+    name: Deploy web content
+    runs-on: ubuntu-latest
+
+    needs: build
+
+    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    permissions:
+      # to deploy to GitHub Pages
+      pages: write
+      # to verify the deployment originates from an appropriate source
+      id-token: write
+
+    # Deploy to the github-pages environment
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
