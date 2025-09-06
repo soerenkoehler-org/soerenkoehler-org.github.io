@@ -24,7 +24,7 @@ jobs:
           mkdir html
           cat >html/index.html <<EOF
           <html><body>
-          <p>Hello World!</p>
+          <p>Hello<br>World!</p>
           </body></html>
           EOF
       - name: Upload static files as artifact
