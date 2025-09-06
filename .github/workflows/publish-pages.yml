@@ -21,7 +21,8 @@ jobs:
 
       - name: Create test file
         run: |
-          cat >/html/index.html <<EOF
+          mkdir html
+          cat >html/index.html <<EOF
           <html><body>
           <p>Hello World!</p>
           </body></html>
